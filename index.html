@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Karen Lydianaa 🎉</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    font-family: 'Arial', sans-serif;
+}
+
+.card {
+    width: 320px;
+    height: 420px;
+    perspective: 1000px;
+}
+
+.inner-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 1s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.card.open .inner-card {
+    transform: rotateY(180deg);
+}
+
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    backface-visibility: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.front {
+    background: #fff;
+    color: #ff4fa3;
+    font-size: 18px;
+}
+
+.back {
+    background: #fff0f7;
+    color: #333;
+    transform: rotateY(180deg);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+.heart {
+    color: #ff4fa3;
+    font-size: 24px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+</style>
+</head>
+<body>
+
+<div class="card" onclick="openCard(this)">
+    <div class="inner-card">
+        <div class="front">
+            <div>
+                <h2>Happy Birthday, Karen Lydianaa! 🎉</h2>
+                <p>Klik untuk buka kartu 💌</p>
+            </div>
+        </div>
+        <div class="back">
+            <div>
+                <h2>Bestie Forever 💖</h2>
+                Hari ini spesial karena kamu spesial! ✨<br><br>
+                Kita tertawa, kita curhat, kita kenangan manis seperti lagu Taylor 🎶<br>
+                Kamu sahabat yang selalu bikin hari-hariku lebih cerah.<br><br>
+                Semoga tahun ini penuh tawa, cinta, dan momen seru bareng kita 💕<br>
+                <span class="heart">❤️</span> Love you always!<br>
+                — Dari teman yang selalu peduli kamu
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Musik otomatis -->
+<audio id="music" autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/15/audio_12345.mp3?filename=friendly-happy-pop-12345.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<script>
+function openCard(card) {
+    card.classList.toggle("open");
+    const music = document.getElementById("music");
+    if(card.classList.contains("open")) {
+        music.play();
+    }
+}
+</script>
+
+</body>
+</html>
